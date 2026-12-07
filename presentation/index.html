@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Презентація — Мандрівник UA</title>
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0a3d40;font-family:Manrope,system-ui,sans-serif;color:#12303a;overflow:hidden}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;margin:0;letter-spacing:-.01em;line-height:1.12}
+.viewport{position:fixed;inset:0;overflow:hidden}
+.stage{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform-origin:center center}
+.slide{position:absolute;inset:0;border-radius:6px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s;background:#fffdf8;padding:60px 84px 90px;display:flex;flex-direction:column;justify-content:center}
+.slide>*{flex:none}
+.slide.on{opacity:1;visibility:visible}
+.slide.on .a{animation:up .8s both}.slide.on .a2{animation:up .8s .15s both}.slide.on .a3{animation:up .8s .3s both}.slide.on .a4{animation:up .8s .45s both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.num{position:absolute;right:40px;bottom:30px;font-weight:800;color:#9bb3b6;font-size:15px}
+.brandmark{position:absolute;left:84px;bottom:26px;height:44px}
+.kicker{display:inline-flex;gap:10px;align-items:center;font-weight:800;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#e8590c;margin-bottom:16px}
+.kicker:before{content:"";width:30px;height:3px;background:currentColor;border-radius:3px}
+h2{font-size:50px;margin-bottom:34px}
+.accent{color:#ff7a1a}.teal{color:#14b8a6}
+.sand{background:radial-gradient(700px 400px at 100% 0,rgba(255,200,61,.35),transparent 60%),#fff7ec}
+.dark{background:radial-gradient(700px 400px at 100% 0,rgba(255,200,61,.35),transparent 60%),linear-gradient(120deg,#0a3d40,#0b7f78);color:#fff}
+.dark .kicker{color:#ffc83d}.dark .num{color:#7fb0ad}
+/* 1 */
+.slide.title{display:grid;padding:70px 84px;grid-template-columns:1fr 1fr;align-items:center;gap:30px;height:100%;
+background:radial-gradient(600px 500px at 80% 40%,rgba(255,200,61,.6),transparent 65%),radial-gradient(600px 500px at 0 100%,rgba(20,184,166,.3),transparent 60%),#fff8ea}
+.title h1{font-size:76px;line-height:1.02}
+.title .sl{display:inline-block;margin-top:26px;font-family:Unbounded;font-weight:700;font-size:28px;background:#ffc83d;color:#0a3d40;padding:10px 22px;border-radius:16px;transform:rotate(-2deg);box-shadow:5px 5px 0 #ff7a1a}
+.title p{font-size:22px;color:#5b7279;margin-top:28px}
+.title img{width:100%;filter:drop-shadow(0 30px 30px rgba(10,61,64,.35));animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px)}}
+/* generic */
+.cols{display:grid;gap:24px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.box{background:#fff;border-radius:22px;padding:26px;box-shadow:0 14px 30px -18px rgba(10,61,64,.4);border:1px solid #f0e3cf}
+.dark .box{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);box-shadow:none}
+.box h3{font-size:21px;margin:14px 0 8px}.box p{margin:0;color:#5b7279;font-size:17px;line-height:1.5}.dark .box p{color:#cfe5e4}
+.ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#e3f7f4;color:#0b7f78}.ic svg{width:28px;height:28px}
+.ic.o{background:#fff0e4;color:#e8590c}.ic.s{background:#fff6d6;color:#a86b00}
+.mission{font-size:30px;line-height:1.35;font-weight:700;max-width:1000px;margin-bottom:40px}
+.mission b{color:#ff7a1a}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative;margin-top:40px}
+.tl:before{content:"";position:absolute;left:0;right:0;top:22px;height:4px;background:linear-gradient(90deg,#ff7a1a,#14b8a6);border-radius:4px}
+.tl div{position:relative;padding-top:60px}
+.tl div:before{content:"";position:absolute;top:10px;left:0;width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid #ff7a1a}
+.tl b{font-family:Unbounded;font-size:30px;color:#e8590c}.tl h3{font-size:20px;margin:8px 0}.tl p{margin:0;color:#5b7279;font-size:16px;line-height:1.45}
+/* offer cards */
+.oc{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 14px 30px -18px rgba(10,61,64,.4)}
+.oc .pic{height:190px}.oc .pic svg{width:100%;height:100%}
+.oc div.t{padding:18px 20px}.oc h3{font-size:20px;margin-bottom:6px}.oc p{margin:0;color:#5b7279;font-size:15.5px;line-height:1.45}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{position:relative}.step .n{font-family:Unbounded;font-size:64px;color:#14b8a6;opacity:.25;line-height:1}
+/* team */
+.tm{text-align:center}.tm .ph{border-radius:24px;overflow:hidden;aspect-ratio:1;margin-bottom:14px}.tm .ph svg{width:100%;height:100%;display:block}
+.tm h3{font-size:20px}.tm span{color:#e8590c;font-weight:800;font-size:15px}
+/* stats */
+.st{text-align:center;padding:36px 20px}.st b{display:block;font-family:Unbounded;font-size:62px;color:#ffc83d;line-height:1}.st span{display:block;margin-top:12px;font-size:19px;font-weight:700}
+/* quotes */
+.q{position:relative}.q:before{content:"“";position:absolute;top:-10px;right:20px;font-family:Georgia;font-size:110px;color:#ffc83d;line-height:1}
+.q .who{display:flex;gap:12px;align-items:center;margin-top:18px}.q .who svg{width:48px;height:48px;border-radius:50%}.q .who b{display:block;font-size:16px}.q .who small{color:#5b7279}
+.stars{color:#ff7a1a;letter-spacing:3px;font-size:20px}
+/* partners */
+.pt{display:grid;place-items:center;gap:10px;text-align:center;font-weight:800;font-size:18px;padding:34px 16px}
+.pt svg{width:46px;height:46px;color:#14b8a6}
+/* contacts */
+.ct{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.ct ul{list-style:none;padding:0;margin:0;display:grid;gap:18px;font-size:22px}
+.ct li{display:flex;gap:16px;align-items:center}.ct li svg{width:30px;height:30px;color:#ffc83d;flex:none}
+.ct img{width:100%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.4))}
+/* controls */
+.ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;z-index:5;opacity:0;transition:opacity .3s}
+body:hover .ui,.ui:focus-within{opacity:1}
+.ui button{border:0;background:rgba(255,255,255,.92);color:#0a3d40;width:42px;height:42px;border-radius:50%;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.ui button:hover{background:#ff7a1a;color:#fff}.ui svg{width:20px;height:20px}
+.dots{display:flex;gap:7px;background:rgba(255,255,255,.92);padding:10px 14px;border-radius:999px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#c6d6d7;cursor:pointer;transition:.3s}.dots i.on{background:#ff7a1a;width:26px;border-radius:9px}
+.bar{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,#ff7a1a,#ffc83d);z-index:6;width:0}
+.bar.run{transition:width linear}
+</style></head>
+<body><div class="bar"></div>
+<div class="viewport"><div class="stage">
+<section class="slide title"><div class="a">
+<h1>Мандрівник <span class="accent">UA</span></h1><div class="sl">Світ ближче, ніж здається!</div>
+<p>Авторські тури · Екзотичні подорожі · Вікенди Європою · Туристичне страхування</p></div>
+<img class="a2" src="../assets/img/logo-600.webp" alt="Логотип Мандрівник UA"></section>
+<section class="slide sand"><div class="kicker a">Хто ми і яка наша мета</div>
+<h2 class="a">Робимо світ ближчим</h2>
+<p class="mission a2">Наша місія — <b>відкривати людям світ</b> через продумані авторські подорожі, у яких безпека, комфорт і яскраві враження йдуть поруч.</p>
+<div class="cols c4 a3">
+<div class="box"><div class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></div><h3>Відкритість</h3><p>Чесні ціни без прихованих доплат.</p></div>
+<div class="box"><div class="ic o"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div><h3>Безпека</h3><p>Страхування й підтримка 24/7.</p></div>
+<div class="box"><div class="ic s"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg></div><h3>Турбота</h3><p>Особистий менеджер для кожного.</p></div>
+<div class="box"><div class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-7.5 9.5-9"/></svg></div><h3>Відповідальність</h3><p>Еко-тури та підтримка місцевих громад.</p></div>
+</div><img class="brandmark" src="../assets/img/logo-sm.png" alt=""><div class="num">02 / 11</div></section>
+<section class="slide"><div class="kicker a">Наша історія</div>
+<h2 class="a">З чого все починалося</h2>
+<div class="tl a2">
+<div><b>2016</b><h3>Перший тур</h3><p>12 друзів і Карпатські полонини — так народився «Мандрівник UA».</p></div>
+<div><b>2018</b><h3>Європа</h3><p>Вікенди у Відні, Празі та Будапешті.</p></div>
+<div><b>2021</b><h3>Страхування</h3><p>Власний відділ туристичного страхування.</p></div>
+<div><b>2024</b><h3>Екзотика</h3><p>Шрі-Ланка, Балі, Танзанія.</p></div>
+<div><b>2026</b><h3>12 000+</h3><p>Офіси у Києві, Львові та Одесі.</p></div>
+</div><img class="brandmark" src="../assets/img/logo-sm.png" alt=""><div class="num">03 / 11</div></section>
+<section class="slide sand"><div class="kicker a">Що ми пропонуємо</div>
+<h2 class="a">Чотири напрямки подорожей</h2><div class="cols c4 a2"><div class="oc"><div class="pic"><svg viewBox="0 110 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="skp0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb46b"/><stop offset=".55" stop-color="#ffd98f"/><stop offset="1" stop-color="#ffe9c2"/></linearGradient></defs>
+<rect width="300" height="400" fill="url(#skp0)"/>
+<circle cx="210" cy="120" r="42" fill="#fff3c4"/>
+<path d="M0 250 70 150l50 60 60-95 120 135v150H0Z" fill="#2aa59a"/>
+<path d="M150 145 180 115l20 28-18-6-14 14Z" fill="#fff" opacity=".85"/>
+<path d="M0 300 90 210l70 60 60-45 80 70v105H0Z" fill="#0b7f78"/>
+<path d="M0 350c60-30 120-35 300-10v60H0Z" fill="#0a3d40"/>
+<g fill="#0a3d40"><path d="M40 330l12-34 12 34Z"/><path d="M60 335l10-28 10 28Z"/><path d="M230 330l12-30 12 30Z"/></g>
+</svg></div><div class="t"><h3>Авторські тури</h3><p>Карпати, Львів, Шацькі озера — маршрути, які ми пройшли самі.</p></div></div><div class="oc"><div class="pic"><svg viewBox="0 110 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="skp1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0e8"/><stop offset="1" stop-color="#ffe1a8"/></linearGradient></defs>
+<rect width="300" height="400" fill="url(#skp1)"/>
+<circle cx="70" cy="95" r="30" fill="#ffc83d"/>
+<g fill="#ff9a4d"><rect x="20" y="210" width="60" height="190"/><rect x="200" y="190" width="70" height="210"/></g>
+<g fill="#ff7a1a"><path d="M95 400V170l30-60 30 60v230Z"/><rect x="155" y="230" width="55" height="170"/></g>
+<path d="M120 110v-28l5-10 5 10v28" fill="#e8590c"/>
+<g fill="#fff3dd" opacity=".9"><rect x="108" y="200" width="10" height="16" rx="5"/><rect x="132" y="200" width="10" height="16" rx="5"/><rect x="108" y="240" width="10" height="16" rx="5"/><rect x="132" y="240" width="10" height="16" rx="5"/><rect x="30" y="230" width="10" height="12"/><rect x="55" y="230" width="10" height="12"/><rect x="30" y="260" width="10" height="12"/><rect x="215" y="215" width="10" height="12"/><rect x="240" y="215" width="10" height="12"/><rect x="215" y="245" width="10" height="12"/><rect x="167" y="250" width="10" height="12"/><rect x="188" y="250" width="10" height="12"/></g>
+<path d="M0 350h300v50H0Z" fill="#0b7f78"/>
+<path d="M0 340c40-12 80-12 120 0s80 12 120 0 60-10 60-10v20H0Z" fill="#14b8a6"/>
+</svg></div><div class="t"><h3>Вікенди Європою</h3><p>3–4 дні у Відні, Празі, Будапешті чи Лісабоні.</p></div></div><div class="oc"><div class="pic"><svg viewBox="0 110 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="skp2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fd1e0"/><stop offset=".6" stop-color="#bdf2f5"/><stop offset="1" stop-color="#fff2cc"/></linearGradient></defs>
+<rect width="300" height="400" fill="url(#skp2)"/>
+<circle cx="225" cy="90" r="34" fill="#ffd25e"/>
+<path d="M0 250c50-10 100 10 150 0s100-10 150 0v30H0Z" fill="#14b8a6"/>
+<path d="M0 275h300v40H0Z" fill="#2cc9b5"/>
+<path d="M0 300c80-15 200-15 300 10v90H0Z" fill="#ffe3a3"/>
+<path d="M80 330c-4-60 6-120 30-170" stroke="#8a5a2b" stroke-width="9" fill="none" stroke-linecap="round"/>
+<g fill="#0b7f78"><path d="M110 160c-30-20-60-15-75 5 25-5 50 0 75-5Z"/><path d="M110 160c25-25 55-25 75-10-25 0-50 5-75 10Z"/><path d="M110 160c-10-30-35-45-55-40 20 10 40 25 55 40Z"/><path d="M110 160c15-30 40-40 60-35-20 8-40 20-60 35Z"/><path d="M110 160c-20 5-40 25-40 45 10-18 25-32 40-45Z"/></g>
+<path d="M190 345a35 35 0 0 1 70 0Z" fill="#ff7a1a"/><path d="M225 345v-40" stroke="#fff" stroke-width="3"/>
+</svg></div><div class="t"><h3>Екзотичні подорожі</h3><p>Шрі-Ланка, Балі, сафарі в Танзанії, Ісландія.</p></div></div><div class="oc"><div class="pic"><svg viewBox="0 110 300 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="skp3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd07a"/><stop offset="1" stop-color="#ffefd2"/></linearGradient></defs>
+<rect width="300" height="400" fill="url(#skp3)"/>
+<circle cx="150" cy="150" r="46" fill="#ff9a3d"/>
+<g fill="#fff"><rect x="10" y="200" width="50" height="80" rx="4"/><rect x="65" y="180" width="45" height="100" rx="4"/><rect x="190" y="190" width="45" height="90" rx="4"/><rect x="240" y="210" width="55" height="70" rx="4"/></g>
+<path d="M115 280v-70a35 35 0 0 1 70 0v70Z" fill="#fff"/><path d="M115 210a35 35 0 0 1 70 0Z" fill="#14b8a6"/>
+<g fill="#14b8a6"><rect x="25" y="215" width="8" height="12" rx="4"/><rect x="40" y="215" width="8" height="12" rx="4"/><rect x="78" y="200" width="8" height="12" rx="4"/><rect x="93" y="200" width="8" height="12" rx="4"/><rect x="203" y="205" width="8" height="12" rx="4"/><rect x="218" y="205" width="8" height="12" rx="4"/><rect x="255" y="225" width="8" height="12" rx="4"/></g>
+<path d="M0 280h300v120H0Z" fill="#14b8a6"/>
+<path d="M0 300c30 8 60 8 90 0s60-8 90 0 60 8 90 0 30-4 30-4M0 330c30 8 60 8 90 0s60-8 90 0 60 8 90 0 30-4 30-4" stroke="#7ce6d8" stroke-width="4" fill="none"/>
+<path d="M180 330h60l-10 14h-40Z" fill="#fff"/><path d="M210 330v-40l22 32Z" fill="#ff7a1a"/>
+</svg></div><div class="t"><h3>Страхування</h3><p>Поліси для відпочинку, активного спорту й скасування поїздки.</p></div></div></div><img class="brandmark" src="../assets/img/logo-sm.png" alt=""><div class="num">04 / 11</div></section>
+<section class="slide"><div class="kicker a">Як ми це робимо</div>
+<h2 class="a">Технології та контроль якості</h2>
+<div class="steps a2">
+<div class="box step"><div class="n">01</div><h3>Тестуємо маршрут</h3><p>Гід проходить тур сам: готелі, транспорт, кухня.</p></div>
+<div class="box step"><div class="n">02</div><h3>Онлайн-платформа</h3><p>Бронювання в реальному часі та е-документи у смартфоні.</p></div>
+<div class="box step"><div class="n">03</div><h3>Супровід 24/7</h3><p>Telegram-бот і менеджер на зв'язку в будь-якому часовому поясі.</p></div>
+<div class="box step"><div class="n">04</div><h3>Зворотний зв'язок</h3><p>Опитування після кожної поїздки та стандарт ISO 9001.</p></div>
+</div><img class="brandmark" src="../assets/img/logo-sm.png" alt=""><div class="num">05 / 11</div></section>
+<section class="slide dark"><div class="kicker a">Чому обирають нас</div>
+<h2 class="a">Наші переваги</h2>
+<div class="cols c3 a2">
+<div class="box"><div class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></div><h3>Унікальні маршрути</h3><p>Місця, про які не пишуть у путівниках.</p></div>
+<div class="box"><div class="ic o"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></div><h3>Найкраща ціна</h3><p>Розстрочка 0% та знижки до 10%.</p></div>
+<div class="box"><div class="ic s"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div><h3>Гарантія</h3><p>Повернення коштів, якщо тур скасовано з нашої вини.</p></div>
+<div class="box"><div class="ic"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 21 6.5l-3.5 13-5-4.5-3 3v-5l9-7.5-11 6-5-2Z"/></svg></div><h3>Швидкість</h3><p>Підбір туру за 15 хвилин, документи — за 24 години.</p></div>
+<div class="box"><div class="ic o"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-7.5 9.5-9"/></svg></div><h3>Екологічність</h3><p>Еко-готелі та компенсація вуглецевого сліду.</p></div>
+<div class="box"><div class="ic s"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/></svg></div><h3>Сервіс</h3><p>Підтримка 24/7, де б ви не були.</p></div>
+</div><div class="num">06 / 11</div></section>
+<section class="slide sand"><div class="kicker a">Команда та керівництво</div>
+<h2 class="a">Люди, які стоять за успіхом</h2><div class="cols c4 a2"><div class="tm"><div class="ph"><svg viewBox="0 0 200 200" aria-hidden="true" style="background:#ffe3b0">
+<circle cx="100" cy="100" r="78" fill="#fff" opacity=".35"/>
+<path d="M30 200c4-40 34-58 70-58s66 18 70 58Z" fill="#14b8a6"/>
+<rect x="88" y="120" width="24" height="26" rx="10" fill="#f4c7a1"/>
+<ellipse cx="100" cy="96" rx="38" ry="42" fill="#f4c7a1"/>
+<path d="M52 150c-10-70 14-110 48-110s58 40 48 110c-4-30-6-58-12-70-14 6-58 6-72 0-6 12-8 40-12 70Z" fill="#6b3e1f"/>
+<circle cx="86" cy="100" r="4" fill="#1d2b33"/><circle cx="114" cy="100" r="4" fill="#1d2b33"/>
+<path d="M88 118c6 6 18 6 24 0" stroke="#1d2b33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="78" cy="112" r="6" fill="#ff8f6b" opacity=".35"/><circle cx="122" cy="112" r="6" fill="#ff8f6b" opacity=".35"/>
+</svg></div><h3>Олена Коваль</h3><span>Засновниця, CEO</span></div><div class="tm"><div class="ph"><svg viewBox="0 0 200 200" aria-hidden="true" style="background:#c8f1ec">
+<circle cx="100" cy="100" r="78" fill="#fff" opacity=".35"/>
+<path d="M30 200c4-40 34-58 70-58s66 18 70 58Z" fill="#ff7a1a"/>
+<rect x="88" y="120" width="24" height="26" rx="10" fill="#e9b48a"/>
+<ellipse cx="100" cy="96" rx="38" ry="42" fill="#e9b48a"/>
+<path d="M58 92c0-34 20-52 42-52s42 18 42 52c-6-14-18-26-42-26S64 78 58 92Z" fill="#2b1d14"/>
+<circle cx="86" cy="100" r="4" fill="#1d2b33"/><circle cx="114" cy="100" r="4" fill="#1d2b33"/>
+<path d="M88 118c6 6 18 6 24 0" stroke="#1d2b33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="78" cy="112" r="6" fill="#ff8f6b" opacity=".35"/><circle cx="122" cy="112" r="6" fill="#ff8f6b" opacity=".35"/>
+</svg></div><h3>Андрій Мельник</h3><span>Авторські тури</span></div><div class="tm"><div class="ph"><svg viewBox="0 0 200 200" aria-hidden="true" style="background:#fff0e4">
+<circle cx="100" cy="100" r="78" fill="#fff" opacity=".35"/>
+<path d="M30 200c4-40 34-58 70-58s66 18 70 58Z" fill="#0b7f78"/>
+<rect x="88" y="120" width="24" height="26" rx="10" fill="#f6d0b0"/>
+<ellipse cx="100" cy="96" rx="38" ry="42" fill="#f6d0b0"/>
+<path d="M54 120c-6-50 16-82 46-82s52 30 46 82c-4-20-8-36-14-44-10 8-38 10-62 2-8 10-12 24-16 42Z" fill="#b5651d"/>
+<circle cx="86" cy="100" r="4" fill="#1d2b33"/><circle cx="114" cy="100" r="4" fill="#1d2b33"/>
+<path d="M88 118c6 6 18 6 24 0" stroke="#1d2b33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="78" cy="112" r="6" fill="#ff8f6b" opacity=".35"/><circle cx="122" cy="112" r="6" fill="#ff8f6b" opacity=".35"/>
+</svg></div><h3>Ірина Шевчук</h3><span>Страхування</span></div><div class="tm"><div class="ph"><svg viewBox="0 0 200 200" aria-hidden="true" style="background:#e7f8f6">
+<circle cx="100" cy="100" r="78" fill="#fff" opacity=".35"/>
+<path d="M30 200c4-40 34-58 70-58s66 18 70 58Z" fill="#ffc83d"/>
+<rect x="88" y="120" width="24" height="26" rx="10" fill="#d9a07a"/>
+<ellipse cx="100" cy="96" rx="38" ry="42" fill="#d9a07a"/>
+<path d="M60 86c0-28 18-44 40-44s40 16 40 44c-10-8-24-10-40-10s-30 2-40 10Z" fill="#3a2a20"/>
+<circle cx="86" cy="100" r="4" fill="#1d2b33"/><circle cx="114" cy="100" r="4" fill="#1d2b33"/>
+<path d="M88 118c6 6 18 6 24 0" stroke="#1d2b33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="78" cy="112" r="6" fill="#ff8f6b" opacity=".35"/><circle cx="122" cy="112" r="6" fill="#ff8f6b" opacity=".35"/>
+</svg></div><h3>Максим Бондар</h3><span>Продажі</span></div></div><img class="brandmark" src="../assets/img/logo-sm.png" alt=""><div class="num">07 / 11</div></section>
+<section class="slide dark"><div class="kicker a">Наші досягнення в цифрах</div>
+<h2 class="a">10 років подорожей</h2>
+<div class="cols c4 a2">
+<div class="box st"><b>12 000+</b><span>задоволених клієнтів</span></div>
+<div class="box st"><b>320+</b><span>авторських турів</span></div>
+<div class="box st"><b>46</b><span>країн у маршрутах</span></div>
+<div class="box st"><b>98%</b><span>повертаються знову</span></div>
+</div>
+<p class="a3" style="font-size:22px;margin-top:40px;color:#cfe5e4">⭐ Рейтинг <b style="color:#fff">4,9 / 5</b> за 2 300+ відгуками · «Туроператор року» за версією навчального конкурсу UA Travel Awards 2025</p><div class="num">08 / 11</div></section>
+<section class="slide"><div class="kicker a">Відгуки</div>
+<h2 class="a">Що кажуть мандрівники</h2><div class="cols c3 a2"><div class="box q"><div class="stars">★★★★★</div><p style="font-size:19px;color:#12303a;margin-top:12px">Тур Карпатами — найкращий відпочинок за 5 років. Гід знав кожну стежку!</p><div class="who"><svg viewBox="0 0 200 200" aria-hidden="true" style="background:#fff6d6">
+<circle cx="100" cy="100" r="78" fill="#fff" opacity=".35"/>
+<path d="M30 200c4-40 34-58 70-58s66 18 70 58Z" fill="#ff7a1a"/>
+<rect x="88" y="120" width="24" height="26" rx="10" fill="#f4c7a1"/>
+<ellipse cx="100" cy="96" rx="38" ry="42" fill="#f4c7a1"/>
+<path d="M54 120c-6-50 16-82 46-82s52 30 46 82c-4-20-8-36-14-44-10 8-38 10-62 2-8 10-12 24-16 42Z" fill="#2b1d14"/>
+<circle cx="86" cy="100" r="4" fill="#1d2b33"/><circle cx="114" cy="100" r="4" fill="#1d2b33"/>
+<path d="M88 118c6 6 18 6 24 0" stroke="#1d2b33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="78" cy="112" r="6" fill="#ff8f6b" opacity=".35"/><circle cx="122" cy="112" r="6" fill="#ff8f6b" opacity=".35"/>
+</svg><div><b>Марія, Київ</b><small>клієнт «Мандрівник UA»</small></div></div></div><div class="box q"><div class="stars">★★★★★</div><p style="font-size:19px;color:#12303a;margin-top:12px">Шрі-Ланка перевершила очікування, а страховка знадобилась — усе вирішили за годину.</p><div class="who"><svg viewBox="0 0 200 200" aria-hidden="true" style="background:#e3f7f4">
+<circle cx="100" cy="100" r="78" fill="#fff" opacity=".35"/>
+<path d="M30 200c4-40 34-58 70-58s66 18 70 58Z" fill="#14b8a6"/>
+<rect x="88" y="120" width="24" height="26" rx="10" fill="#e0a986"/>
+<ellipse cx="100" cy="96" rx="38" ry="42" fill="#e0a986"/>
+<path d="M58 92c0-34 20-52 42-52s42 18 42 52c-6-14-18-26-42-26S64 78 58 92Z" fill="#4a3020"/>
+<circle cx="86" cy="100" r="4" fill="#1d2b33"/><circle cx="114" cy="100" r="4" fill="#1d2b33"/>
+<path d="M88 118c6 6 18 6 24 0" stroke="#1d2b33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="78" cy="112" r="6" fill="#ff8f6b" opacity=".35"/><circle cx="122" cy="112" r="6" fill="#ff8f6b" opacity=".35"/>
+</svg><div><b>Олег, Дніпро</b><small>клієнт «Мандрівник UA»</small></div></div></div><div class="box q"><div class="stars">★★★★★</div><p style="font-size:19px;color:#12303a;margin-top:12px">Відень на вихідні — ідеально спланований вікенд. Вже бронюємо Прагу!</p><div class="who"><svg viewBox="0 0 200 200" aria-hidden="true" style="background:#fff0e4">
+<circle cx="100" cy="100" r="78" fill="#fff" opacity=".35"/>
+<path d="M30 200c4-40 34-58 70-58s66 18 70 58Z" fill="#0b7f78"/>
+<rect x="88" y="120" width="24" height="26" rx="10" fill="#f6d0b0"/>
+<ellipse cx="100" cy="96" rx="38" ry="42" fill="#f6d0b0"/>
+<path d="M52 150c-10-70 14-110 48-110s58 40 48 110c-4-30-6-58-12-70-14 6-58 6-72 0-6 12-8 40-12 70Z" fill="#8a4b1d"/>
+<circle cx="86" cy="100" r="4" fill="#1d2b33"/><circle cx="114" cy="100" r="4" fill="#1d2b33"/>
+<path d="M88 118c6 6 18 6 24 0" stroke="#1d2b33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="78" cy="112" r="6" fill="#ff8f6b" opacity=".35"/><circle cx="122" cy="112" r="6" fill="#ff8f6b" opacity=".35"/>
+</svg><div><b>Наталія та Ігор</b><small>клієнт «Мандрівник UA»</small></div></div></div></div><img class="brandmark" src="../assets/img/logo-sm.png" alt=""><div class="num">09 / 11</div></section>
+<section class="slide sand"><div class="kicker a">Партнери та сертифікати</div>
+<h2 class="a">З ким ми працюємо</h2><div class="cols c3 a2"><div class="box pt"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 13.5 21 6.5l-3.5 13-5-4.5-3 3v-5l9-7.5-11 6-5-2Z"/></svg>AirWays UA<small style="color:#5b7279;font-weight:600;font-size:14px">авіаперевізник</small></div><div class="box pt"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Uniqa Travel<small style="color:#5b7279;font-weight:600;font-size:14px">страховий партнер</small></div><div class="box pt"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9S14.6 18.4 12 21c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z"/></svg>UNWTO<small style="color:#5b7279;font-weight:600;font-size:14px">член асоціації</small></div><div class="box pt"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-2.5 5 2.5-1.5-7"/></svg>ISO 9001:2015<small style="color:#5b7279;font-weight:600;font-size:14px">сертифікат якості</small></div><div class="box pt"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>Booking Partner<small style="color:#5b7279;font-weight:600;font-size:14px">преміум-партнер</small></div><div class="box pt"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-7.5 9.5-9"/></svg>Green Travel<small style="color:#5b7279;font-weight:600;font-size:14px">еко-сертифікат</small></div></div><img class="brandmark" src="../assets/img/logo-sm.png" alt=""><div class="num">10 / 11</div></section>
+<section class="slide dark"><div class="ct"><div>
+<div class="kicker a">Контакти</div><h2 class="a" style="font-size:56px">Плануймо <span style="color:#ffc83d">пригоду</span> разом!</h2>
+<ul class="a2">
+<li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3.5l2 5-2.5 1.5a11 11 0 0 0 6.5 6.5L16 13.5l5 2V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>+38 (044) 390-72-15</li>
+<li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>hello@mandrivnyk.ua</li>
+<li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Київ, вул. Велика Васильківська, 72</li>
+<li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Пн–Пт 9:00–19:00, Сб 10:00–16:00</li>
+<li><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>@mandrivnyk_ua · Telegram · Facebook</li>
+</ul></div><img class="a3" src="../assets/img/logo-600.webp" alt=""></div><div class="num">11 / 11</div></section>
+</div></div>
+<div class="ui"><button id="prev" aria-label="Назад"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m5-5-5 5 5 5"/></svg></button><div class="dots"></div>
+<button id="play" aria-label="Автоперемикання"></button><button id="next" aria-label="Далі"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+<button id="fs" aria-label="На весь екран"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<script>var PLAY='<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5v14l12-7Z"/></svg>',PAUSE='<svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>';
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,timer=null,DUR=6000;
+var q=new URLSearchParams(location.search),auto=q.get('autoplay')==='1';
+var dots=document.querySelector('.dots'),bar=document.querySelector('.bar'),playBtn=document.getElementById('play');
+slides.forEach(function(_,k){var d=document.createElement('i');d.title='Слайд '+(k+1);d.onclick=function(){go(k,true)};dots.appendChild(d)});
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);document.querySelector('.stage').style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',fit);fit();
+function show(){slides.forEach(function(s,k){s.classList.toggle('on',k===i)});[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)})}
+function go(k,user){i=(k+slides.length)%slides.length;show();if(user&&auto){restart()}else if(auto){restart()}}
+function restart(){clearTimeout(timer);bar.classList.remove('run');bar.style.width='0';if(!auto)return;
+void bar.offsetWidth;bar.classList.add('run');bar.style.transitionDuration=DUR+'ms';bar.style.width='100%';timer=setTimeout(function(){go(i+1)},DUR)}
+function setAuto(v){auto=v;playBtn.innerHTML=v?PAUSE:PLAY;restart()}
+document.getElementById('prev').onclick=function(){go(i-1,true)};
+document.getElementById('next').onclick=function(){go(i+1,true)};
+playBtn.onclick=function(){setAuto(!auto)};
+document.getElementById('fs').onclick=function(){var e=document.documentElement;if(!document.fullscreenElement){(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e)}else{document.exitFullscreen()}};
+addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){go(i+1,true);e.preventDefault()}if(e.key==='ArrowLeft'||e.key==='PageUp')go(i-1,true);if(e.key==='Home')go(0,true);if(e.key==='End')go(slides.length-1,true)});
+var x0=null;addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1),true);x0=null});
+show();setAuto(auto);
+})();
+</script>
+</body></html>
